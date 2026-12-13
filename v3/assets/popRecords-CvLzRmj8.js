@@ -1,0 +1,28 @@
+import{E as e,H as t,I as n,V as r,_ as i,c as a,it as o,m as s,o as c,s as l,t as u,y as d}from"./three-CYMx6biW.js";import{r as f}from"./index-DX1r55tQ.js";import{Sculpture as p,TAU as m,acid as h,aqua as g,ink as _,milk as v,paint as y,red as b,violet as x,yellow as S}from"./popArt-DGarRwiE.js";function C(e){return y(1024,t=>{t.translate(512,512);let n=e?x:b,r=e?`#352052`:`#ffb1b8`,i=e?h:S,a=(e,n,r=0,i=0)=>{t.fillStyle=n,t.beginPath(),t.arc(r,i,e,0,m),t.fill()},o=(e,n,r,i)=>{t.beginPath();for(let i=0;i<e*2;i++){let a=i*Math.PI/e,o=i%2?n:r;t.lineTo(Math.cos(a)*o,Math.sin(a)*o)}t.closePath(),t.fillStyle=i,t.fill()};t.fillStyle=_,t.fillRect(-512,-512,1024,1024),a(484,i),a(479,_),a(467,n),a(421,_);for(let e=0;e<60;e++)t.rotate(m/60),a(e%5?7:13,_,0,444),a(e%5?5:10,e%5?v:i,0,444);a(410,r);for(let e=0;e<24;e++)t.rotate(m/24),t.beginPath(),t.moveTo(0,0),t.lineTo(-54,402),t.lineTo(0,408),t.fillStyle=n,t.fill();t.save(),t.rotate(-.11),o(15,324,235,_),o(15,307,224,v),o(15,289,209,i),a(168,_),a(160,n);for(let e=0;e<3;e++)t.lineJoin=`round`,t.lineWidth=28,t.textBaseline=`middle`,t.font=`italic 1000 126px Arial`,t.textAlign=`center`,t.fillStyle=e===2?v:_,t.strokeStyle=e===0?v:_,t.lineWidth=e===0?43:25,e<2&&t.strokeText(`GONE.Fludd`,0,22-7*e,689),t.fillText(`GONE.Fludd`,0,22-7*e,689);t.restore(),a(165,_,0,-290),a(151,i,0,-290),a(143,_,0,-290)})}function w(e,n,a){let c=new p;c.add(new i(15.85,14.95,1.51,84).translate(0,-.8,0),b,x),c.ring([0,-.32,0],15.69,.32,v,h,!0,96),c.ring([0,-1.23,0],15.17,.54,_,_,!0,96),c.ring([0,-1.86,0],14.1,.42,g,b,!0,96),c.blob([0,-2.35,0],[14.5,2.1,14.5],b,x,0,32),c.add(new i(4.95,5.08,1.51,64).translate(0,.76,-9),_),c.ring([0,.27,-9],5.03,.22,S,b,!0),c.ring([0,1.23,-9],5,.22,b,g,!0),c.ring([0,1.46,-9],4.94,.13,v,h,!0);for(let e=0;e<5;e++)c.ring([0,1.49,-9],4.42-e*.38,.052,`#926387`,x,!0);c.add(new i(2.6,2.6,.062,56).translate(0,1.512,-9),S,x);for(let e of[-1,1]){c.tube([[e*13,.63,6],[e*14,1.37,.5],[e*11.9,1.63,-7],[e*8.6,1.07,-11]],.18,v,g),c.tube([[e*13,0,6],[e*14,.74,.5],[e*11.9,1,-7],[e*8.6,.44,-11]],.72,b,x);for(let t=0;t<3;t++){let n=e*(7.45+t*2.52),r=-9.93+t*3.31;c.add(new i(1.47,1.6,1.27,20).translate(n,.7,r),_),c.ring([n,1.05,r],1.46,.21,v,h,!0,26),c.blob([n,1.46,r],[1.45,.82,1.45],t%2?b:S,t%2?g:b),c.ring([n,1.91,r],1.16,.11,_,_,!0,24)}}let l=new r(new s(15.82,96),new o({uniforms:{...a,day:{value:C(!1)},dark:{value:C(!0)}},vertexShader:`
+      varying vec2 v;
+      void main(){
+        v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,fragmentShader:`
+      uniform sampler2D day, dark;
+      varying vec2 v;
+      uniform float time,night,punch;
+      void main(){
+        vec3 col=mix(texture2D(day,v).rgb,texture2D(dark,v).rgb,night);
+        float halo=length(v-.5);
+        float shine=pow(max(0.,cos(halo*30.-time*2.)),12.);
+        col+=vec3(.11,.14,.12)*shine*(.5+punch*.5);
+        gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }`}));l.rotation.x=-Math.PI*.5,l.position.y=.006;let u=c.mesh(n);e.add(u,l);let d=new r(new s(1,32),new t({color:2362675,transparent:!0,opacity:.54,depthWrite:!1}));d.scale.set(1.89,1.13,1),d.rotation.x=-Math.PI*.5,d.position.set(.13,1.558,-9),e.add(d)}function T(t,o,s){let m=new p;m.add(new i(.025,.027,.207,8).translate(0,.04,0),_,_),m.ring([0,.084,0],.025,.004,b,h,!0,12),m.blob([0,.16,0],[.052,.056,.052],v,h);let g=m.mesh(o);g.position.set(0,.085,.025),g.rotation.set(Math.PI*.55,0,-.25);let y=new d(`#fff0df`,2.24);y.position.set(-6,13,9);let x=new d(`#9cdcff`,2.62);x.position.set(7,4,-10),t.add(y,x,new e(`#fff0f8`,`#ffa4bb`,1.45));let S=[],C=new u().loadAsync(f+`models/fludd_artist.glb`).then(e=>{let i=c.findByName(e.animations,`FluddShow`);if(!i)throw Error(`Missing FluddShow`);for(let e of i.tracks)e.name=e.name.replace(/^([^.]+?)(?:_\d+)?\./,`$1.`);for(let t of[`fludd_void`,`fludd_zeros`]){let o=e.scene.getObjectByName(t);o.traverse(e=>{if(e instanceof a&&(e.name=e.name.replace(/(_\d+|\.\d+)$/,``)),!(e instanceof r))return;e.frustumCulled=!1;let t=e.material;t.map&&(t.map.anisotropy=4),t.onBeforeCompile=e=>{e.uniforms.popNight=s.night,e.uniforms.popDive=s.dive,e.uniforms.popMist=s.mist,e.fragmentShader=`uniform float popNight,popDive; uniform vec3 popMist;
+`+e.fragmentShader.replace(`#include <opaque_fragment>`,`
+              vec3 R=reflect(-normalize(vViewPosition),normal);
+              float sky=smoothstep(-.28,.6,R.y);
+              vec3 mirror=mix(vec3(.033,.008,.087),vec3(.29,.64,1.),sky);
+              mirror+=vec3(1.,.76,.49)*smoothstep(.85,.96,cos(R.y*11.+R.x*3.));
+              mirror+=vec3(.52,.12,.87)*smoothstep(.63,.91,-R.x);
+              mirror*=mix(.48,1.,smoothstep(-.12,-.07,R.y));
+              outgoingLight+=mirror*metalnessFactor*diffuseColor.rgb;
+              outgoingLight*=mix(.23,1.,smoothstep(.03,.18,dot(normal,normalize(vViewPosition))));
+              outgoingLight=mix(outgoingLight,popMist,popDive*.95);
+              #include <opaque_fragment>
+            `)}}),o.getObjectByName(`hand_R`)?.add(g.clone());let c=new l(o),u=c.clipAction(i);u.setLoop(n,1),u.clampWhenFinished=!0,u.play(),S.push({model:o,mixer:c})}e.scene.position.set(0,1.554,-9),e.scene.scale.setScalar(4.8),t.add(e.scene),w(s.time.value)});function w(e){for(let t=0;t<S.length;t++){let{model:n,mixer:r}=S[t];n.visible=e>=40.42==(t===1),n.visible&&r.setTime(Math.min(70.66,Math.max(0,e)))}}return{ready:C,update:w}}export{T as playRecord,w as records};
