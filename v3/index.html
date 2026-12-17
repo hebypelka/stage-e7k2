@@ -9,15 +9,23 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Encore" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="manifest" href="https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261214-encore-tickets-b/manifest.webmanifest" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Encore</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261214-encore-tickets-b/assets/index-C4TRzySd.js"></script>
-  <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261214-encore-tickets-b/assets/three-BLIZdSwk.js">
-  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261214-encore-tickets-b/assets/index-C_8Oaa_j.css">
+  
+  
+  
+<style>
+html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidden!important}
+#boot{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 110%,#28332e,transparent 58%),#050607;color:#fff;font:15px/1.5 system-ui;padding:24px}
+#boot strong{font:900 clamp(34px,8vw,82px)/1 Arial;letter-spacing:.07em}
+#boot p{color:#bdcbbf;margin:18px auto;max-width:390px}
+#boot button{font:inherit;padding:10px 24px;border:1px solid #87978b;border-radius:32px;background:#223128;color:white;justify-self:center;cursor:pointer}
+#boot [hidden]{display:none}
+</style>
 </head>
-<body>
+<body class="starting">
   <canvas id="gl"></canvas>
 
   <!-- главное меню: поверх живой сцены с глобусом -->
@@ -108,5 +116,54 @@
   <div id="fade"></div>
   <div id="iosTip" hidden>Чтобы убрать строку поиска: <b>Поделиться</b> → <b>На экран «Домой»</b>, и открывай Encore оттуда <button id="iosTipX" aria-label="Закрыть">✕</button></div>
   <div id="rotate"><div class="phone"></div><p>Поверни телефон</p></div>
+<div id="boot" role="status"><strong>ENCORE</strong><p>Загружаем сцену…</p><button hidden onclick="location.reload()">Попробовать снова</button></div>
+<script>
+(()=>{
+ const box=document.getElementById('boot'), msg=box.querySelector('p')
+ const roots=['https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261217-boot/','https://hebypelka.github.io/stage-e7k2/','https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261217-boot/']
+ if(location.hostname==='hebypelka.github.io') roots.unshift(roots.splice(1,1)[0])
+ let styled=false, started=false, next=0, failed=0
+ function error(message){
+   clearTimeout(deadline)
+   msg.textContent=message
+   box.querySelector('button').hidden=false
+ }
+ const deadline=setTimeout(()=>error('Загрузка затянулась. Проверь интернет или попробуй ещё раз.'),18000)
+ function finish(){
+   if(!started||!styled)return
+   clearTimeout(deadline)
+   document.body.classList.remove('starting')
+   box.remove()
+ }
+ function attempt(){
+   if(next>=roots.length || (styled&&started))return
+   if(next && box.querySelector('button').hidden)msg.textContent='Подключаемся через резервный сервер…'
+   const base=roots[next++]
+   if(!styled){
+     const css=document.createElement('link')
+     css.rel='stylesheet';css.href=base+'assets/index-ZtPl98aI.css';css.crossOrigin='anonymous';css.media='print'
+     css.onload=()=>{if(styled){css.remove();return}css.media='all';styled=true;finish()}
+     css.onerror=()=>{css.remove();if(!styled)attempt()}
+     document.head.append(css)
+   }
+   if(!window.encoreEntry){
+     const preload=document.createElement('link')
+     preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-BLIZdSwk.js'
+     document.head.append(preload)
+     import(base+'assets/index-C_egWNEi.js').then(()=>{started=true;finish()}).catch(e=>{
+       if(window.encoreEntry){
+         if(window.encoreEntry===base+'assets/index-C_egWNEi.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
+         return
+       }
+       if(++failed===roots.length)error('Не удалось скачать файлы Encore. Проверь подключение к интернету.')
+       else attempt()
+     })
+   }
+ }
+ attempt()
+ setTimeout(attempt,1500)
+ setTimeout(attempt,4500)
+})()
+</script>
 </body>
 </html>
