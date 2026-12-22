@@ -16,6 +16,7 @@
   
   
   
+<meta name="encore-version" content="3.3">
 <style>
 html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidden!important}
 #boot{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 110%,#28332e,transparent 58%),#050607;color:#fff;font:15px/1.5 system-ui;padding:24px}
@@ -26,7 +27,7 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
 </style>
 </head>
 <body class="starting">
-  <canvas id="gl"></canvas>
+  <canvas id="gl" aria-label="Encore. Ночной экспресс, интерактивный концерт для Дианы"></canvas>
 
   <!-- главное меню: поверх живой сцены с глобусом -->
   <div id="menu" class="screen">
@@ -116,12 +117,19 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
   <div id="fade"></div>
   <div id="iosTip" hidden>Чтобы убрать строку поиска: <b>Поделиться</b> → <b>На экран «Домой»</b>, и открывай Encore оттуда <button id="iosTipX" aria-label="Закрыть">✕</button></div>
   <div id="rotate"><div class="phone"></div><p>Поверни телефон</p></div>
-<div id="boot" role="status"><strong>ENCORE</strong><p>Загружаем сцену…</p><button hidden onclick="location.reload()">Попробовать снова</button></div>
+<div id="boot" role="status"><strong>ENCORE</strong><p>Загружаем сцену…</p><button hidden >Сменить сервер загрузки</button></div>
 <script>
 (()=>{
  const box=document.getElementById('boot'), msg=box.querySelector('p')
- const roots=['https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261217-boot/','https://hebypelka.github.io/stage-e7k2/','https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261217-boot/']
- if(location.hostname==='hebypelka.github.io') roots.unshift(roots.splice(1,1)[0])
+ const roots=['https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/','https://hebypelka.github.io/stage-e7k2/','https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/']
+ const here=new URL(location.href),cdn=here.searchParams.get('mirror')==='cdn'
+ if(!cdn)roots.unshift(roots.splice(1,1)[0])
+ const switcher=box.querySelector('button')
+ switcher.onclick=()=>{
+   here.searchParams.set('mirror',cdn?'pages':'cdn')
+   location.replace(here.href)
+ }
+ const offer=setTimeout(()=>{switcher.hidden=false},6500)
  let styled=false, started=false, next=0, failed=0
  function error(message){
    clearTimeout(deadline)
@@ -131,7 +139,7 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
  const deadline=setTimeout(()=>error('Загрузка затянулась. Проверь интернет или попробуй ещё раз.'),18000)
  function finish(){
    if(!started||!styled)return
-   clearTimeout(deadline)
+   clearTimeout(deadline);clearTimeout(offer)
    document.body.classList.remove('starting')
    box.remove()
  }
@@ -148,11 +156,11 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
    }
    if(!window.encoreEntry){
      const preload=document.createElement('link')
-     preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-BLIZdSwk.js'
+     preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-CELYSnVo.js'
      document.head.append(preload)
-     import(base+'assets/index-C_egWNEi.js').then(()=>{started=true;finish()}).catch(e=>{
+     import(base+'assets/index-BV82ij3W.js').then(()=>{started=true;finish()}).catch(e=>{
        if(window.encoreEntry){
-         if(window.encoreEntry===base+'assets/index-C_egWNEi.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
+         if(window.encoreEntry===base+'assets/index-BV82ij3W.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
          return
        }
        if(++failed===roots.length)error('Не удалось скачать файлы Encore. Проверь подключение к интернету.')
@@ -161,7 +169,7 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
    }
  }
  attempt()
- setTimeout(attempt,1500)
+ setTimeout(attempt,1150)
  setTimeout(attempt,4500)
 })()
 </script>
