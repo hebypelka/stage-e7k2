@@ -43,7 +43,7 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
     <div class="brand">
       <div class="hb lg"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M3 18h18v2H3zm0-2 2-9 4 4 3-7 3 7 4-4 2 9z"/></svg>С днём рождения, Диана</div>
       <div class="logo">ENCORE</div>
-      <div class="sub">фестиваль одной ночи · 30.12</div>
+      <div class="sub">фестиваль одной ночи · 28.12</div>
     </div>
     <nav class="items">
       <button class="item primary" data-act="show"><em>01</em><span class="t">Шоу: Encore</span><span class="d">Войти на площадку</span><u></u></button>
@@ -127,12 +127,12 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
 (()=>{
  const box=document.getElementById('boot'), msg=box.querySelector('p')
  const here=new URL(location.href),choice=here.searchParams.get('mirror')
- const mirrors={pages:'https://hebypelka.github.io/stage-e7k2/',cdn:'https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/',ru:'https://encore-fest-e7k2.storage.yandexcloud.net/'}
+ const mirrors={pages:'https://hebypelka.github.io/stage-e7k2/',cdn:'https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261223-iphone/',ru:'https://encore-fest-e7k2.storage.yandexcloud.net/'}
  if(Date.now()>=Date.parse('2027-01-06T00:00:00+03:00'))mirrors.ru=''
  const order=mirrors.ru?['ru','pages','cdn']:['pages','cdn']
  const preferred=order.includes(choice)?choice:(here.hostname==='hebypelka.github.io'?'pages':order[0])
  const roots=[preferred,...order.filter(k=>k!==preferred)].map(k=>mirrors[k])
- roots.push('https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/')
+ roots.push('https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261223-iphone/')
  const switcher=box.querySelector('button')
  switcher.onclick=()=>{
    here.searchParams.set('mirror',order[(order.indexOf(preferred)+1)%order.length])
@@ -158,7 +158,7 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
    const base=roots[next++]
    if(!styled){
      const css=document.createElement('link')
-     css.rel='stylesheet';css.href=base+'assets/index-ZtPl98aI.css';css.crossOrigin='anonymous';css.media='print'
+     css.rel='stylesheet';css.href=base+'assets/index-CeJD4yM1.css';css.crossOrigin='anonymous';css.media='print'
      css.onload=()=>{if(styled){css.remove();return}css.media='all';styled=true;finish()}
      css.onerror=()=>{css.remove();if(!styled)attempt()}
      document.head.append(css)
@@ -167,9 +167,9 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
      const preload=document.createElement('link')
      preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-CELYSnVo.js'
      document.head.append(preload)
-     import(base+'assets/index-BV82ij3W.js').then(()=>{started=true;finish()}).catch(e=>{
+     import(base+'assets/index-BbySycgq.js').then(()=>{started=true;finish()}).catch(e=>{
        if(window.encoreEntry){
-         if(window.encoreEntry===base+'assets/index-BV82ij3W.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
+         if(window.encoreEntry===base+'assets/index-BbySycgq.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
          return
        }
        if(++failed===roots.length)error('Не удалось скачать файлы Encore. Проверь подключение к интернету.')
