@@ -9,7 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Encore" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <script>{
+ const m=document.createElement('link')
+ m.rel='manifest'
+ m.href=location.hostname==='hebypelka.github.io'?'/stage-e7k2/manifest.webmanifest':'/manifest.webmanifest'
+ document.head.append(m)
+}</script>
   <meta name="robots" content="noindex, nofollow" />
   <title>Encore</title>
   <link rel="icon" href="data:," />
