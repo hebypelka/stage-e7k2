@@ -126,12 +126,16 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
 <script>
 (()=>{
  const box=document.getElementById('boot'), msg=box.querySelector('p')
- const roots=['https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/','https://hebypelka.github.io/stage-e7k2/','https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/']
- const here=new URL(location.href),cdn=here.searchParams.get('mirror')==='cdn'
- if(!cdn)roots.unshift(roots.splice(1,1)[0])
+ const here=new URL(location.href),choice=here.searchParams.get('mirror')
+ const mirrors={pages:'https://hebypelka.github.io/stage-e7k2/',cdn:'https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/',ru:'https://encore-fest-e7k2.storage.yandexcloud.net/'}
+ if(Date.now()>=Date.parse('2027-01-06T00:00:00+03:00'))mirrors.ru=''
+ const order=mirrors.ru?['ru','pages','cdn']:['pages','cdn']
+ const preferred=order.includes(choice)?choice:(here.hostname==='hebypelka.github.io'?'pages':order[0])
+ const roots=[preferred,...order.filter(k=>k!==preferred)].map(k=>mirrors[k])
+ roots.push('https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261222-encore33/')
  const switcher=box.querySelector('button')
  switcher.onclick=()=>{
-   here.searchParams.set('mirror',cdn?'pages':'cdn')
+   here.searchParams.set('mirror',order[(order.indexOf(preferred)+1)%order.length])
    location.replace(here.href)
  }
  const offer=setTimeout(()=>{switcher.hidden=false},6500)
@@ -175,7 +179,8 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
  }
  attempt()
  setTimeout(attempt,1150)
- setTimeout(attempt,4500)
+ setTimeout(attempt,3300)
+ if(mirrors.ru)setTimeout(attempt,6000)
 })()
 </script>
 </body>
