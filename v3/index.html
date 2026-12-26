@@ -128,12 +128,12 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
 (()=>{
  const box=document.getElementById('boot'), msg=box.querySelector('p')
  const here=new URL(location.href),choice=here.searchParams.get('mirror')
- const mirrors={pages:'https://hebypelka.github.io/stage-e7k2/',cdn:'https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261223-iphone/',ru:'https://encore-fest-e7k2.storage.yandexcloud.net/'}
+ const mirrors={pages:'https://hebypelka.github.io/stage-e7k2/',cdn:'https://cdn.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261226-final/',ru:'https://encore-fest-e7k2.storage.yandexcloud.net/'}
  if(Date.now()>=Date.parse('2027-01-06T00:00:00+03:00'))mirrors.ru=''
  const order=mirrors.ru?['ru','pages','cdn']:['pages','cdn']
  const preferred=order.includes(choice)?choice:(here.hostname==='hebypelka.github.io'?'pages':order[0])
  const roots=[preferred,...order.filter(k=>k!==preferred)].map(k=>mirrors[k])
- roots.push('https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261223-iphone/')
+ roots.push('https://fastly.jsdelivr.net/gh/hebypelka/stage-e7k2@w-20261226-final/')
  const switcher=box.querySelector('button')
  switcher.onclick=()=>{
    here.searchParams.set('mirror',order[(order.indexOf(preferred)+1)%order.length])
@@ -167,11 +167,11 @@ html{background:#050607}body{margin:0}body.starting>:not(#boot){visibility:hidde
    }
    if(!window.encoreEntry){
      const preload=document.createElement('link')
-     preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-CELYSnVo.js'
+     preload.rel='modulepreload';preload.crossOrigin='anonymous';preload.href=base+'assets/three-DimOj4x0.js'
      document.head.append(preload)
-     import(base+'assets/index-BbySycgq.js').then(()=>{started=true;finish()}).catch(e=>{
+     import(base+'assets/index-BVNVvUzi.js').then(()=>{started=true;finish()}).catch(e=>{
        if(window.encoreEntry){
-         if(window.encoreEntry===base+'assets/index-BbySycgq.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
+         if(window.encoreEntry===base+'assets/index-BVNVvUzi.js')error(/webgl/i.test(String(e))?'Для сцены нужен WebGL 2. Включи аппаратное ускорение в браузере и перезапусти его.':'Не удалось запустить сцену. Обнови браузер и повтори вход.')
          return
        }
        if(++failed===roots.length)error('Не удалось скачать файлы Encore. Проверь подключение к интернету.')
